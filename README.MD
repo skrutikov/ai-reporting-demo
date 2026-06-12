@@ -1,5 +1,13 @@
 # AI Reporting Demo
 
+This project uses the Northwind SQLite sample database:
+
+- Source: https://github.com/jpwhite3/northwind-SQLite3
+- License: MIT License
+- Copyright (c) 2016 JP White
+
+The database is used solely for demonstration and evaluation purposes.
+
 ## Overview
 
 This demo demonstrates an AI-assisted reporting system.
