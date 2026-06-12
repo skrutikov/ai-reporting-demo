@@ -1,0 +1,6 @@
+@AiReportingBackend.Api_HostAddress = http://localhost:5287
+
+GET {{AiReportingBackend.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

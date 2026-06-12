@@ -1,0 +1,114 @@
+<div class="container">
+  <h1>AI Reporting Demo</h1>
+
+  <div class="input-row">
+    <input
+      type="text"
+      [(ngModel)]="message"
+      (keyup.enter)="send()"
+      placeholder="Ask a question..."
+    />
+
+    <button (click)="send()" [disabled]="isLoading()">
+      @if (isLoading()) {
+        ⌛Loading...
+      } @else {
+        📨Send
+      }
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <p>🤔 Thinking...</p>
+  }
+  @if (answer()) {
+    <p>{{ answer() }}</p>
+  }
+
+  @if (report()?.chartType === 'table' && tableRows.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          @for (column of tableColumns; track column) {
+            <th>{{ column }}</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of tableRows; track $index) {
+          <tr>
+            @for (column of tableColumns; track column) {
+              <td>{{ row[column] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (report()?.chartType === 'bar') {
+    <canvas baseChart [data]="barChartData" [type]="'bar'"> </canvas>
+  }
+
+  @if (report()) {
+    <button (click)="saveReport()" [disabled]="isLoading()">👍 Save to Dashboard</button>
+  }
+
+  <hr />
+
+  <div class="dashboard-header">
+    <h2>Dashboard</h2>
+
+    <button (click)="clearDashboard()" [disabled]="savedReports().length === 0">🗑️Clear</button>
+  </div>
+
+  @if (savedReports().length === 0) {
+    <p>No saved reports yet.</p>
+  }
+
+  @for (savedReport of savedReports(); track $index) {
+    <section class="dashboard-report">
+      <p>{{ savedReport.answer }}</p>
+
+      @if (savedReport.chartType === 'table' && savedReport.data.length > 0) {
+        <table>
+          <thead>
+            <tr>
+              @for (column of getColumns(savedReport.data); track column) {
+                <th>{{ column }}</th>
+              }
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of savedReport.data; track $index) {
+              <tr>
+                @for (column of getColumns(savedReport.data); track column) {
+                  <td>{{ row[column] }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      @if (savedReport.chartType === 'bar') {
+        <canvas
+          baseChart
+          [data]="{
+            labels: savedReport.data.labels,
+            datasets: [
+              {
+                data: savedReport.data.values,
+                label: 'Customers',
+              },
+            ],
+          }"
+          [type]="'bar'"
+        >
+        </canvas>
+      }
+    </section>
+  }
+</div>
